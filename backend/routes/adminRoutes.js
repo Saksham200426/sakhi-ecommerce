@@ -1,12 +1,31 @@
 const express = require('express');
-const { adminLogin, getDashboardStats, getAllUsers, seedAdmin } = require('../controllers/adminController');
-const { adminProtect } = require('../middleware/auth');
-
 const router = express.Router();
+const User = require('../models/User');
+const bcrypt = require('bcryptjs');
 
-router.post('/login', adminLogin);
-router.post('/seed', seedAdmin); // Disable in production
-router.get('/dashboard', adminProtect, getDashboardStats);
-router.get('/users', adminProtect, getAllUsers);
+// CREATE ADMIN (temporary)
+router.post('/create-admin', async (req, res) => {
+  try {
+    const { name, email, password } = req.body;
+
+    const exists = await User.findOne({ email });
+    if (exists) {
+      return res.json({ message: 'Admin already exists' });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = await User.create({
+      name,
+      email,
+      password: hashedPassword,
+      role: 'admin',
+    });
+
+    res.json({ success: true, user });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 
 module.exports = router;
