@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-red: #C8102E;
+    --brand-red-dark: #A00D24;
+    --brand-cream: #FDF8F5;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-red text-white px-6 py-3 font-medium tracking-wide hover:bg-brand-red-dark transition-all duration-200 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border border-brand-red text-brand-red px-6 py-3 font-medium tracking-wide hover:bg-brand-red hover:text-white transition-all duration-200;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-serif font-semibold text-gray-900 mb-2;
+  }
+
+  .input-field {
+    @apply w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-brand-red transition-colors duration-200 bg-white;
+  }
+
+  .product-card {
+  @apply relative bg-white overflow-hidden transition-all duration-300 hover:shadow-lg;
+}
+  .badge {
+    @apply inline-block px-2 py-0.5 text-xs font-medium tracking-wider uppercase;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Razorpay modal fix */
+iframe.razorpay-checkout-frame {
+  z-index: 99999 !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C8102E;
+}
